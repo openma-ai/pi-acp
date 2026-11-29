@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.1.9 — 2026-11-10
+## 0.1.9 — 2026-11-29
 
 - The Pi SDK is a peer dependency now: you choose which Pi version runs
   behind the adapter (#13). `@earendil-works/pi-coding-agent` moves from
@@ -13,6 +13,10 @@
   the range, it exits non-zero instead of falling back to the copy npm
   auto-installed as its peer dependency. **Breaking for install and startup:
   install the Pi version you want.**
+- Delegated bash terminals now run one at a time, and the adapter waits
+  until a client terminal is fully released before starting the next
+  (#16, #15). That stops single-terminal ACP clients from rejecting a
+  second shell in the same turn. The approach follows #14 by @frozename.
 
 ## 0.1.8 — 2026-10-17
 
